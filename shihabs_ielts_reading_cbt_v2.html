@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shihab's IELTS — Reading CBT Practice</title>
+<style>
+:root{--navy:#14243a;--blue:#2457a6;--pale:#edf3fb;--line:#d8dee8;--ink:#202938;--muted:#657184;--green:#19734a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f4f6f9}
+header{height:58px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:14px}
+.brand{font-weight:700;letter-spacing:.2px}.testname{font-size:14px;color:#dce6f5}
+.timer{font-size:20px;font-weight:700;background:#fff;color:#18283d;padding:8px 13px;border-radius:5px;min-width:104px;text-align:center}
+main{max-width:1450px;margin:18px auto;padding:0 16px}
+.instructions{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:#4b5667}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+button{border:1px solid #b9c5d5;background:white;color:#1d3557;border-radius:5px;padding:9px 12px;font-weight:600;cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.panel{background:white;border:1px solid var(--line);border-radius:8px;min-height:560px;overflow:hidden}
+.panelhead{background:#eaf0f8;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.panelbody{padding:18px;line-height:1.65}
+.passage{max-height:600px;overflow:auto}
+.passage h2{font-size:20px;margin:0 0 12px}.passage p{margin:0 0 15px}
+mark{background:#ffeb75;padding:1px 0}
+.question{padding:14px 0;border-bottom:1px solid #e6eaf0}
+.question:last-child{border-bottom:0}.qtitle{font-weight:700;margin-bottom:9px}
+.options{display:grid;gap:8px}.options label{display:flex;gap:9px;align-items:flex-start;padding:8px;border:1px solid #e2e7ef;border-radius:5px;cursor:pointer}
+.options label:hover{background:#f5f8fc}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav button{min-width:38px;padding:8px}.nav button.active{background:var(--navy);color:white;border-color:var(--navy)}.nav button.answered{border-color:#23835a;background:#eaf7f0}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.box{background:white;border:1px solid var(--line);border-radius:8px;padding:14px}
+.box h3{margin:0 0 9px;font-size:15px}
+textarea{width:100%;min-height:100px;border:1px solid #cbd4e0;border-radius:5px;padding:10px;font:14px Arial;resize:vertical}
+.status{font-size:12px;color:var(--muted);margin-top:7px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0 28px;flex-wrap:wrap}
+.result{display:none;background:white;border:2px solid #8ebba4;border-radius:8px;padding:18px;margin:15px 0}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.workspace,.lower{grid-template-columns:1fr}.panel{min-height:auto}.passage{max-height:420px}header{padding:0 12px}.testname{display:none}}
+
+.selection-menu{position:fixed;z-index:9999;display:none;gap:5px;background:#14243a;padding:7px;border-radius:8px;box-shadow:0 5px 18px #0003}
+.selection-menu button{font-size:12px;padding:7px 9px;border:0}
+.selection-menu button:hover{background:#eaf0f8}
+.feedback{margin-top:9px;padding:10px;border-radius:5px;font-size:13px;line-height:1.5}
+.feedback.correct{background:#eaf7f0;border-left:4px solid #198754}
+.feedback.incorrect{background:#fff0ef;border-left:4px solid #c43d36}
+.question.review{background:#fbfcff;padding:12px;border-radius:6px;margin:8px 0}
+.result-score{font-size:30px;font-weight:700;color:#173e72}
+
+</head>
+<body>
+<header>
+  <div><div class="brand">SHIHAB'S IELTS</div><div class="testname">IELTS Academic Reading — Practice Test 01 (Demo)</div></div>
+  <div class="timer" id="timer">60:00</div>
+</header>
+<div class="selection-menu" id="selectionMenu">
+  <button id="menuHighlight">Highlight</button>
+  <button id="menuClear">Clear highlight</button>
+  <button id="menuNote">Add note</button>
+</div>
+<main>
+  <div class="instructions"><strong>Instructions:</strong> This is a demonstration test with 5 sample questions, not a full IELTS paper. The full Reading test will contain 40 questions and last 60 minutes. Select text in the passage and use “Highlight selection” to mark it. Your answers and notes are saved in this browser on this laptop.</div>
+  <div class="toolbar">
+    <button id="startBtn" class="primary">Start Test</button>
+    <button id="highlightBtn">Highlight selection</button>
+    <button id="clearHighlightBtn">Clear highlights</button>
+    <span class="small" id="saveStatus">Not started</span>
+  </div>
+  <section class="workspace">
+    <div class="panel">
+      <div class="panelhead"><span>READING PASSAGE 1</span><span class="small">Questions 1–5</span></div>
+      <div class="panelbody passage" id="passage">
+        <h2>How Urban Gardens Benefit Cities</h2>
+        <p>In many cities, small areas of unused land are being transformed into community gardens. These spaces allow residents to grow vegetables, herbs and flowers close to where they live. Although urban gardening is not a new idea, interest in it has increased as cities become more crowded and people seek healthier, more sustainable ways of living.</p>
+        <p>One important benefit of community gardens is improved access to fresh food. In neighbourhoods where supermarkets are limited, locally grown produce can provide an additional source of fruit and vegetables. Gardeners also learn about seasonal crops and may become more confident preparing meals from fresh ingredients.</p>
+        <p>Urban gardens can also support local wildlife. A variety of flowering plants provides food for bees and other pollinating insects. Trees and shrubs offer shelter for birds, while areas of soil can absorb rainwater that might otherwise flow quickly into drains. These small environmental improvements can be valuable when many gardens are connected across a city.</p>
+        <p>There are social advantages too. Working together gives neighbours an opportunity to meet, exchange knowledge and develop a shared sense of responsibility. Some projects organise workshops for children, teaching them how plants grow and why soil and water need to be protected. However, successful gardens require planning. Organisers must agree how plots will be shared, who will maintain paths and tools, and how water will be supplied during dry periods.</p>
+        <p>Researchers caution that community gardens cannot solve every urban problem. They usually occupy limited areas and depend on volunteers. Nevertheless, when they are well managed, they can make neighbourhoods greener, strengthen social connections and encourage people to think more carefully about the food they eat.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panelhead"><span>QUESTIONS 1–5</span><span class="small">Choose ONE answer</span></div>
+      <div class="panelbody" id="questions">
+        <div class="question" data-q="1"><div class="qtitle">1. Why has interest in urban gardening increased?</div><div class="options">
+          <label><input type="radio" name="q1" value="A"> A. Cities have become less populated.</label>
+          <label><input type="radio" name="q1" value="B"> B. People are looking for healthier and more sustainable lifestyles.</label>
+          <label><input type="radio" name="q1" value="C"> C. Supermarkets have started buying flowers.</label>
+          <label><input type="radio" name="q1" value="D"> D. Urban land has become cheaper.</label></div></div>
+        <div class="question" data-q="2"><div class="qtitle">2. What can gardens provide in neighbourhoods with few supermarkets?</div><div class="options">
+          <label><input type="radio" name="q2" value="A"> A. Free cooking equipment.</label>
+          <label><input type="radio" name="q2" value="B"> B. An additional source of fresh produce.</label>
+          <label><input type="radio" name="q2" value="C"> C. More parking spaces.</label>
+          <label><input type="radio" name="q2" value="D"> D. A place to sell imported food.</label></div></div>
+        <div class="question" data-q="3"><div class="qtitle">3. Which creatures benefit from flowering plants?</div><div class="options">
+          <label><input type="radio" name="q3" value="A"> A. Bees and other pollinating insects.</label>
+          <label><input type="radio" name="q3" value="B"> B. Large farm animals.</label>
+          <label><input type="radio" name="q3" value="C"> C. Fish living in rivers.</label>
+          <label><input type="radio" name="q3" value="D"> D. Domestic pets only.</label></div></div>
+        <div class="question" data-q="4"><div class="qtitle">4. What is one social advantage of community gardens?</div><div class="options">
+          <label><input type="radio" name="q4" value="A"> A. They remove the need for schools.</label>
+          <label><input type="radio" name="q4" value="B"> B. They help neighbours meet and share knowledge.</label>
+          <label><input type="radio" name="q4" value="C"> C. They guarantee employment for residents.</label>
+          <label><input type="radio" name="q4" value="D"> D. They prevent all disagreements.</label></div></div>
+        <div class="question" data-q="5"><div class="qtitle">5. What do researchers say about community gardens?</div><div class="options">
+          <label><input type="radio" name="q5" value="A"> A. They can solve every city problem.</label>
+          <label><input type="radio" name="q5" value="B"> B. They need no regular maintenance.</label>
+          <label><input type="radio" name="q5" value="C"> C. They have benefits but cannot solve every urban problem.</label>
+          <label><input type="radio" name="q5" value="D"> D. They are useful only in rural areas.</label></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="lower">
+    <div class="box"><h3>Question Navigation</h3><div class="nav" id="nav"></div><div class="status">Green = answered · Dark = selected</div></div>
+    <div class="box"><h3>My Notes</h3><textarea id="notes" placeholder="Write your personal notes here..."></textarea><div class="status">Notes are saved automatically in this browser.</div></div>
+  </section>
+  <div class="footer">
+    <span class="small" id="progress">Answered: 0 / 5</span>
+    <div><button id="prevBtn">Previous</button> <button id="nextBtn">Next</button> <button id="submitBtn" class="primary">Submit Test</button></div>
+  </div>
+  <div class="result" id="result"></div>
+  <p class="small">Practice prototype for personal study. Not affiliated with or endorsed by IELTS, the British Council, IDP or Cambridge.</p>
+</main>
+<script>
+const total=5, key={1:"B",2:"B",3:"A",4:"B",5:"C"};
+let current=1, seconds=3600, running=false, interval=null;
+const $=id=>document.getElementById(id);
+function savedAnswers(){try{return JSON.parse(localStorage.getItem("shihab_reading_answers")||"{}")}catch(e){return {}}}
+function saveAnswers(a){localStorage.setItem("shihab_reading_answers",JSON.stringify(a))}
+function update(){
+ const a=savedAnswers(); $("progress").textContent=`Answered: ${Object.keys(a).length} / ${total}`;
+ for(let i=1;i<=total;i++){const b=$("nav").querySelector(`[data-n="${i}"]`);b.classList.toggle("answered",!!a[i]);b.classList.toggle("active",i===current)}
+}
+function showQuestion(n){current=Math.max(1,Math.min(total,n));document.querySelectorAll(".question").forEach(q=>q.style.display=Number(q.dataset.q)===current?"block":"none");update()}
+for(let i=1;i<=total;i++){const b=document.createElement("button");b.textContent=i;b.dataset.n=i;b.onclick=()=>showQuestion(i);$("nav").appendChild(b)}
+document.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener("change",()=>{const a=savedAnswers();a[input.name.slice(1)]=input.value;saveAnswers(a);update()}));
+(function restore(){const a=savedAnswers();Object.keys(a).forEach(n=>{const el=document.querySelector(`input[name="q${n}"][value="${a[n]}"]`);if(el)el.checked=true});$("notes").value=localStorage.getItem("shihab_reading_notes")||"";showQuestion(1)})();
+$("notes").addEventListener("input",()=>localStorage.setItem("shihab_reading_notes",$("notes").value));
+function tick(){seconds--;let m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;if(seconds<=0){clearInterval(interval);running=false;submit()}}
+$("startBtn").onclick=()=>{if(!running){running=true;$("startBtn").disabled=true;$("saveStatus").textContent="Test in progress";interval=setInterval(tick,1000)}};
+$("prevBtn").onclick=()=>showQuestion(current-1);$("nextBtn").onclick=()=>showQuestion(current+1);
+let selectedRange=null;
+const menu=$("selectionMenu");
+function hideMenu(){menu.style.display="none"}
+function storePassage(){localStorage.setItem("shihab_reading_highlights",$("passage").innerHTML)}
+function showMenuForSelection(){
+ const sel=window.getSelection();
+ if(!sel||sel.isCollapsed||!$("passage").contains(sel.anchorNode)){hideMenu();return}
+ selectedRange=sel.getRangeAt(0).cloneRange();
+ const rect=selectedRange.getBoundingClientRect();
+ menu.style.display="flex";
+ const left=Math.min(window.innerWidth-menu.offsetWidth-8,Math.max(8,rect.left));
+ const top=Math.max(8,rect.top-menu.offsetHeight-9);
+ menu.style.left=left+"px";menu.style.top=top+"px";
+}
+$("passage").addEventListener("mouseup",()=>setTimeout(showMenuForSelection,10));
+$("passage").addEventListener("keyup",()=>setTimeout(showMenuForSelection,10));
+document.addEventListener("mousedown",e=>{if(!menu.contains(e.target)&&!$("passage").contains(e.target))hideMenu()});
+$("menuHighlight").onclick=()=>{
+ if(!selectedRange)return;
+ try{const mark=document.createElement("mark");selectedRange.surroundContents(mark);storePassage();$("saveStatus").textContent="Highlight saved";hideMenu();window.getSelection().removeAllRanges()}
+ catch(e){alert("For this prototype, select text within one paragraph at a time.");}
+};
+$("menuClear").onclick=()=>{
+ if(!selectedRange)return;
+ const node=selectedRange.startContainer.nodeType===1?selectedRange.startContainer:selectedRange.startContainer.parentElement;
+ const mark=node.closest?node.closest("mark"):null;
+ if(mark){mark.replaceWith(document.createTextNode(mark.textContent));storePassage();$("saveStatus").textContent="Highlight cleared"}
+ else {alert("Select text inside an existing highlight to clear it.")}
+ hideMenu();window.getSelection().removeAllRanges();
+};
+$("menuNote").onclick=()=>{
+ if(!selectedRange)return;
+ const quote=selectedRange.toString();
+ const oldNotes=$("notes").value;
+ $("notes").value=oldNotes+(oldNotes?"\\n\\n":"")+`[Passage note: "${quote}"]\\n`;
+ localStorage.setItem("shihab_reading_notes",$("notes").value);
+ $("saveStatus").textContent="Selected text added to notes";hideMenu();window.getSelection().removeAllRanges();
+};
+$("highlightBtn").onclick=showMenuForSelection;
+$("clearHighlightBtn").onclick=()=>{if(confirm("Clear all highlights?")){document.querySelectorAll("#passage mark").forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));storePassage();$("saveStatus").textContent="All highlights cleared"}};
+const h=localStorage.getItem("shihab_reading_highlights");if(h)$("passage").innerHTML=h;
+function submit(){
+ const a=savedAnswers();let score=0;
+ const explanations={
+  1:["The passage says interest increased as cities became more crowded and people sought healthier, more sustainable ways of living.","The passage does not say cities became less populated; it says they became more crowded."],
+  2:["The passage explains that locally grown produce can provide an additional source of fruit and vegetables where supermarkets are limited.","The passage discusses fresh fruit and vegetables, not free cooking equipment."],
+  3:["The passage states that flowering plants provide food for bees and other pollinating insects.","The passage specifically identifies bees and pollinating insects, not large farm animals."],
+  4:["The passage says gardening helps neighbours meet, exchange knowledge and develop shared responsibility.","The passage describes social connection and shared knowledge, not the removal of schools."],
+  5:["The final paragraph says gardens have benefits but cannot solve every urban problem.","The passage explicitly cautions that gardens cannot solve every urban problem."]
+ };
+ for(let i=1;i<=total;i++)if(a[i]===key[i])score++;
+ let review="";
+ for(let i=1;i<=total;i++){
+  const ok=a[i]===key[i];
+  review+=`<div class="question review"><strong>Question ${i}: ${ok?"Correct":"Incorrect"}</strong><p>Your answer: ${a[i]||"Not answered"} · Correct answer: ${key[i]}</p><div class="feedback ${ok?"correct":"incorrect"}">${ok?explanations[i][0]:explanations[i][1]}</div></div>`;
+ }
+ const pct=score/total*100;
+ $("result").style.display="block";
+ $("result").innerHTML=`<h2>Practice Result & Answer Review</h2><div class="result-score">${score} / ${total}</div><p><strong>${Math.round(pct)}% correct</strong></p><p><strong>Correct answers:</strong> ${score} · <strong>Incorrect / unanswered:</strong> ${total-score}</p><div class="feedback">Band score is not reported for this 5-question demo. IELTS Academic Reading band estimates require a full 40-question test and an approximate raw-score conversion. When the full test is added, this result area will show an indicative band estimate.</div><h3>Question-by-question feedback</h3>${review}`;
+ $("result").scrollIntoView({behavior:"smooth"});clearInterval(interval);running=false;$("saveStatus").textContent="Test submitted";
+}
+$("submitBtn").onclick=()=>{if(confirm("Submit your answers now?"))submit()};
+</script>
+</body>
+</html>
